@@ -1,0 +1,15 @@
+{
+  "version": "mikoshi.memory.v1",
+  "vectors": [
+    {
+      "name": "user-memory-and-entry",
+      "files": {
+        "USER.md": "User profile\r\n",
+        "MEMORY.md": "Index\n",
+        "memory/2026-04-03.md": "\ufeffEntry A\r\nEntry B\r\n"
+      },
+      "canonicalPayload": "mikoshi.memory.v1\nMEMORY.md\n6\nIndex\n\nmemory/2026-04-03.md\n16\nEntry A\nEntry B\n\nUSER.md\n13\nUser profile\n",
+      "hash": "sha256:19e7bd82e18754739e43eeebb3c08bf5a7d506c652c06042380fafea7245ebc5"
+    }
+  ]
+}

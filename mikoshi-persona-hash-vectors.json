@@ -1,0 +1,26 @@
+{
+  "version": "mikoshi.persona.v1",
+  "vectors": [
+    {
+      "name": "simple-lf",
+      "soul": "Alpha\nBeta\n",
+      "identity": "Gamma\nDelta\n",
+      "canonicalPayload": "mikoshi.persona.v1\nSOUL.md\n10\nAlpha\nBeta\nIDENTITY.md\n11\nGamma\nDelta",
+      "hash": "sha256:5da586054184056f3d8adae03b2066e44eec1e8fe8b00286a345dd3a58ffedb3"
+    },
+    {
+      "name": "bom-and-crlf-normalized",
+      "soul": "\ufeffAlpha\r\nBeta\r\n",
+      "identity": "Gamma\rDelta\r",
+      "canonicalPayload": "mikoshi.persona.v1\nSOUL.md\n10\nAlpha\nBeta\nIDENTITY.md\n11\nGamma\nDelta",
+      "hash": "sha256:5da586054184056f3d8adae03b2066e44eec1e8fe8b00286a345dd3a58ffedb3"
+    },
+    {
+      "name": "no-trailing-newline-equivalent",
+      "soul": "Alpha\nBeta",
+      "identity": "Gamma\nDelta",
+      "canonicalPayload": "mikoshi.persona.v1\nSOUL.md\n10\nAlpha\nBeta\nIDENTITY.md\n11\nGamma\nDelta",
+      "hash": "sha256:5da586054184056f3d8adae03b2066e44eec1e8fe8b00286a345dd3a58ffedb3"
+    }
+  ]
+}

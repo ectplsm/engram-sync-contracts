@@ -1,0 +1,158 @@
+{
+  "vectors": [
+    {
+      "name": "clean",
+      "remote": {
+        "engramId": "engram_clean",
+        "persona": {
+          "exists": true,
+          "token": {
+            "hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "updatedAt": "2026-04-03T12:34:56.000Z"
+          },
+          "files": {
+            "hasSoul": true,
+            "hasIdentity": true
+          }
+        },
+        "memory": {
+          "exists": true,
+          "token": {
+            "memoryContentHash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+            "bundleHash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "version": 3,
+            "updatedAt": "2026-04-03T12:34:56.000Z"
+          },
+          "summary": {
+            "hasUserFile": true,
+            "hasMemoryIndex": true,
+            "memoryEntryCount": 5,
+            "latestMemoryDate": "2026-04-03"
+          }
+        }
+      },
+      "local": {
+        "personaHash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "memoryContentHash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "expected": {
+        "overall": "clean",
+        "personaState": "match",
+        "memoryState": "match"
+      }
+    },
+    {
+      "name": "persona-drift-only",
+      "remote": {
+        "engramId": "engram_persona",
+        "persona": {
+          "exists": true,
+          "token": {
+            "hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "updatedAt": "2026-04-03T12:34:56.000Z"
+          },
+          "files": {
+            "hasSoul": true,
+            "hasIdentity": true
+          }
+        },
+        "memory": {
+          "exists": true,
+          "token": {
+            "memoryContentHash": "sha256:abababababababababababababababababababababababababababababababab",
+            "bundleHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "version": 2,
+            "updatedAt": "2026-04-03T12:34:56.000Z"
+          },
+          "summary": {
+            "hasUserFile": true,
+            "hasMemoryIndex": true,
+            "memoryEntryCount": 4,
+            "latestMemoryDate": "2026-04-03"
+          }
+        }
+      },
+      "local": {
+        "personaHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "memoryContentHash": "sha256:abababababababababababababababababababababababababababababababab"
+      },
+      "expected": {
+        "overall": "persona",
+        "personaState": "different",
+        "memoryState": "match"
+      }
+    },
+    {
+      "name": "mixed-drift",
+      "remote": {
+        "engramId": "engram_mixed",
+        "persona": {
+          "exists": true,
+          "token": {
+            "hash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "updatedAt": "2026-04-03T12:34:56.000Z"
+          },
+          "files": {
+            "hasSoul": true,
+            "hasIdentity": true
+          }
+        },
+        "memory": {
+          "exists": true,
+          "token": {
+            "memoryContentHash": "sha256:5656565656565656565656565656565656565656565656565656565656565656",
+            "bundleHash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+            "version": 8,
+            "updatedAt": "2026-04-03T12:34:56.000Z"
+          },
+          "summary": {
+            "hasUserFile": true,
+            "hasMemoryIndex": true,
+            "memoryEntryCount": 9,
+            "latestMemoryDate": "2026-04-03"
+          }
+        }
+      },
+      "local": {
+        "personaHash": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "memoryContentHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": {
+        "overall": "mixed",
+        "personaState": "different",
+        "memoryState": "different"
+      }
+    },
+    {
+      "name": "incomplete-missing-remote-memory",
+      "remote": {
+        "engramId": "engram_incomplete",
+        "persona": {
+          "exists": true,
+          "token": {
+            "hash": "sha256:1212121212121212121212121212121212121212121212121212121212121212",
+            "updatedAt": "2026-04-03T12:34:56.000Z"
+          },
+          "files": {
+            "hasSoul": true,
+            "hasIdentity": true
+          }
+        },
+        "memory": {
+          "exists": false,
+          "token": null,
+          "summary": null
+        }
+      },
+      "local": {
+        "personaHash": "sha256:1212121212121212121212121212121212121212121212121212121212121212",
+        "memoryContentHash": "sha256:3434343434343434343434343434343434343434343434343434343434343434"
+      },
+      "expected": {
+        "overall": "incomplete",
+        "personaState": "match",
+        "memoryState": "remote_unavailable"
+      }
+    }
+  ]
+}
