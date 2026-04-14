@@ -68,6 +68,23 @@ This is the raw conversation archive written locally by shell hooks.
 - If they differ between local and remote, that is persona drift.
 - Persona drift must never be silently merged.
 
+#### Avatar reference interpretation inside `IDENTITY.md`
+
+When `IDENTITY.md` contains an `Avatar` field, clients interpret the field value using these rules:
+
+- a relative path is a local workspace-relative avatar file reference
+- an absolute path is a local filesystem avatar file reference
+- an `https://` URL is an explicit external fetch source for the client
+- an `http://` URL is invalid and must be rejected by the client
+
+For external avatar URLs:
+
+- the client may fetch the image and upload the resulting bytes through the existing avatar upload flow
+- the client should prefer a Mikoshi-hosted `avatarUrl` for distribution rather than exposing the original external origin to readers
+- the server does not need a new persona API shape for this behavior
+
+This interpretation rule affects client behavior around avatar transport, but it does not change persona hash canonicalization. `IDENTITY.md` remains plain text, and the literal `Avatar` line content is still part of persona drift detection and persona hashing.
+
 ### Memory files
 
 - `USER.md`, `MEMORY.md`, and `memory/*.md` are the primary sync target.
